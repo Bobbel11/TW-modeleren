@@ -1,17 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-num = 2
-steps = 10
+num = 10
+steps = 100
 position = np.zeros((num, steps))
 speed = np.zeros((num, steps))
 change = np.zeros((num, steps))
 
 t = 0
-h = 1
-mu = 10
-_lambda = 20
-a0 = 100
+h = 0.1
+mu = 0.2
+_lambda = 0.041
+a0 = 60
 U0 = 20
 
 def simulate():
@@ -27,20 +27,33 @@ def simulate():
         t = t + h
 
 
-def plot():
-    for j in range(num):
-        plt.plot(position[j], label=f"car {j} position")
-        plt.plot(speed[j], label=f"car {j} speed")
-        plt.plot(change[j], label=f"car {j} change")
-    plt.legend()
-    plt.show()
-
 def main():
+    distance = 50
+    k = num * distance
+    for j in range(num):
+        speed[j, 0] = 20
+        position[j, 0] = k - j * distance
     speed[0, 0] = 10
-    speed[1, 0] = 20
-    position[0, 0] = 1000
     simulate()
     plot()
+
+def plot():
+    fig, axs = plt.subplots(3, 1, figsize=(8, 12))
+    cars = ['Car 0', 'Car 1']
+    cars = [f'Car {j+1}' for j in range(num)]
+    for j in range(num):
+        axs[0].plot(position[j], label=f"{cars[j]} position")
+        axs[1].plot(speed[j], label=f'{cars[j]} speed')
+        axs[2].plot(change[j], label=f'{cars[j]} acceleration')
+    axs[0].set_ylabel('Position')
+    axs[1].set_ylabel('Speed')
+    axs[2].set_ylabel('Acceleration')
+    for ax in axs:
+        ax.legend()
+        ax.set_xlabel('Time step')
+    plt.tight_layout()
+    plt.show()
+
 
 if __name__ == "__main__":
     main()
